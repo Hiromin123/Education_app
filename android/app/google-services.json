@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "595173665262",
+    "project_id": "appforlessons",
+    "storage_bucket": "appforlessons.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:595173665262:android:cc15fd788c9007145fc6ff",
+        "android_client_info": {
+          "package_name": "com.example.fluter_app_l"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiP25ILV0-H9awp89puY2HenfkOhoO1XM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
