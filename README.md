@@ -1,16 +1,53 @@
-# fluter_app_l
+# 📚 База конспектов ИТС
 
-A new Flutter project.
+Мобильное приложение для студентов, позволяющее удобно хранить, структурировать и обмениваться учебными материалами. Все файлы физически хранятся в Telegram-канале, а метаданные и структура — в Google Firebase.
 
-## Getting Started
+## ✨ Основные функции
+* **Авторизация**: Вход и регистрация через Firebase Auth с современным градиентным дизайном.
+* **Группы и предметы**: Удобная навигация по иерархии "Учебная группа" -> "Предмет" -> "Список файлов".
+* **Облачное хранение**: Интеграция с Telegram Bot API для бесплатного и безлимитного хранения файлов.
+* **Синхронизация**: Использование Cloud Firestore для мгновенного обновления данных у всех пользователей.
+* **Администрирование**: Возможность удаления неактуальных или ошибочных файлов модератором.
+* **Темная тема**: Интерфейс адаптирован для комфортной работы в темное время суток (цветовая схема `0xFF1E1E1E`).
 
-This project is a starting point for a Flutter application.
+## 🛠 Технологический стек
+* **Framework**: [Flutter](https://flutter.dev/) (Material 3)
+* **Backend**: [Firebase](https://firebase.google.com/) (Auth, Firestore)
+* **File Storage**: [Telegram Bot API](https://core.telegram.org/bots/api)
+* **Networking**: [Dio](https://pub.dev/packages/dio)
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🗄 Структура базы данных (Cloud Firestore)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Приложение использует вложенную структуру коллекций для организации данных:
+
+
+
+### 1. Коллекция `groups` (Группы)
+Документы в корневой коллекции представляют учебные группы (например, ИТС-21).
+* `name`: String (Название группы)
+* `createdAt`: Timestamp (Дата создания)
+
+### 2. Подколлекция `subjects` (Предметы)
+Находится внутри документа группы: `groups/{groupId}/subjects`
+* `name`: String (Название дисциплины, например, "Высшая математика")
+
+### 3. Подколлекция `notes` (Конспекты)
+Находится внутри документа предмета: `groups/{groupId}/subjects/{subjectId}/notes`
+* `name`: String (Оригинальное имя файла)
+* `telegram_file_id`: String (Уникальный ID файла в системе Telegram)
+* `uploadedAt`: Timestamp (Дата загрузки для сортировки)
+
+---
+
+## 🚀 Начало работы
+
+### Требования
+* Flutter SDK (версия 3.x и выше)
+* Установленный Android SDK и настроенный NDK (версия 27+)
+
+### Установка
+1. Клонируйте репозиторий:
+   ```bash
+   git clone [https://github.com/your-username/its-notes-app.git](https://github.com/your-username/its-notes-app.git)
